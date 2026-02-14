@@ -25,3 +25,29 @@ We made the connections on the breadboard for the primary controller(top row) an
 For testing the digital I/O modules, we supplied a simple 3.3V signal to the digital input pins(D0 to D7). Each pin represents one bit and we package the eight individual bits into one byte which is then fetched by the main controller via I2C. The main controller will transfer the same to the digital output module. The same indicator LEDs turn on/off on the digital input and output modules. This is to verify that we have a reliable communication between the modules. In actual application, the byte can then be unpacked at the main controller to check the state of each digital input and execute the necessary logic based on it which may also include turning any of the digital output pins high/low. 
 
 Similary, the analog modules are tested by sampling a potentiometer output at the analog input module and transferring it to the main control module as two bytes, since ADC output(12-bit resolution) is stored in an unsigned 16-bit and since I2C can only send 1 byte(8 bits) at a time. The received analog-to-digital value at the main controller is then tranferred to the analog output module which is displayed on an OLED screen. We observed whether the changes in the potentiometer at the analog input module changed the received value at the analog output value displayed on the screen.
+
+## Advanced Implementation & Wireless Integration
+*Updates from recent testing phases*
+
+Since the initial breadboard prototype, we have expanded the system to include wireless monitoring and enhanced data visualization.
+
+### 1. Wireless Webserver (ESP32)
+We have integrated an ESP32 WiFi Module which communicates with the main STM32 controller via UART.
+* Function: The main controller transmits serialized system parameters to the ESP32.
+* Result: The ESP32 hosts a web server allowing users to monitor digital and analog I/O status remotely via any browser.
+
+### 2. Real-Time Visualization (OLED)
+To validate analog signal reconstruction, we utilized an SSD1306 OLED Display interfaced via SPI (Serial Peripheral Interface). The SPI protocol was chosen here for its higher data transfer speed compared to I2C, ensuring flicker-free real-time updates of the analog values.
+
+<img width="1426" height="446" alt="Screenshot 2026-02-14 at 11 33 07" src="https://github.com/user-attachments/assets/3e23768b-40db-400c-bc04-fb155c0a7cae" />
+
+
+### 3. System Architecture
+The final design moves beyond breadboards to a Backplane-based Architecture. This ensures that the Main Controller, Power Supply, and I/O modules can be easily swapped or expanded without rewiring the entire system.
+
+<img width="1342" height="1646" alt="image" src="https://github.com/user-attachments/assets/0453b3e5-8ba7-47ba-aeb7-8397377a0158" />
+
+
+## Contributors
+* Manas Nikhil
+* Adarsh S
